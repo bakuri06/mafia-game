@@ -1,0 +1,328 @@
+/* src/App.css */
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background */
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(211, 47, 47, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(24, 144, 255, 0.05) 0%, transparent 50%);
+  animation: backgroundPulse 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes backgroundPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Menu Card Base */
+.menu-card {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid #333;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Override Ant Design dark theme for inputs */
+.ant-input,
+.ant-input-affix-wrapper {
+  background: #1a1a1a !important;
+  border-color: #333 !important;
+  color: white !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused {
+  border-color: #d32f2f !important;
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1) !important;
+}
+
+.ant-input::placeholder {
+  color: #666 !important;
+}
+
+/* Buttons */
+.ant-btn-primary {
+  background: #d32f2f !important;
+  border-color: #d32f2f !important;
+  transition: all 0.3s ease;
+}
+
+.ant-btn-primary:hover:not(:disabled) {
+  background: #b71c1c !important;
+  border-color: #b71c1c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+}
+
+.ant-btn-primary:disabled {
+  background: #555 !important;
+  border-color: #555 !important;
+  opacity: 0.5;
+}
+
+/* Cards */
+.ant-card {
+  background: rgba(0, 0, 0, 0.85) !important;
+  border: 1px solid #333 !important;
+  backdrop-filter: blur(10px);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid #333 !important;
+}
+
+/* Dividers */
+.ant-divider {
+  border-color: #333 !important;
+}
+
+/* Alerts */
+.ant-alert-error {
+  background: rgba(255, 77, 79, 0.1) !important;
+  border: 1px solid rgba(255, 77, 79, 0.3) !important;
+}
+
+/* Typography */
+.ant-typography {
+  color: white !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Loading Spinner */
+.ant-spin-dot-item {
+  background-color: #d32f2f !important;
+}
+
+/* Tooltips */
+.ant-tooltip-inner {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+}
+
+.ant-tooltip-arrow-content {
+  background: #1a1a1a !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .menu-card {
+    width: 90vw !important;
+    padding: 20px;
+  }
+
+  .app-container {
+    padding: 20px;
+  }
+}
+
+/* Selection Highlight */
+::selection {
+  background: rgba(211, 47, 47, 0.3);
+  color: white;
+}
+
+/* Focus Visible */
+*:focus-visible {
+  outline: 2px solid #d32f2f;
+  outline-offset: 2px;
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Lobby Player Item Hover */
+.lobby-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  cursor: default;
+}
+
+/* Copy Button Animation */
+@keyframes copySuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ant-btn:active {
+  animation: copySuccess 0.3s ease;
+}
+
+/* Game View Transitions */
+.game-view-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.game-view-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.5s ease-out;
+}
+
+/* Pulse Animation for Instructions */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Card Glow Effect */
+.menu-card {
+  position: relative;
+}
+
+.menu-card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #d32f2f, #1890ff, #d32f2f);
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+}
+
+.menu-card:hover::after {
+  opacity: 0.3;
+}
+
+/* Disable text selection on UI elements */
+button,
+.ant-btn,
+.lobby-item {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Loading State */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Success Animation */
+@keyframes successPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(82, 196, 26, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0);
+  }
+}
+
+/* Error Shake Animation */
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.ant-alert-error {
+  animation: errorShake 0.5s ease-in-out;
+}

@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String   // Hashed
+  createdAt DateTime @default(now())
+  matches   MatchPlayer[]
+}
+
+model Match {
+  id        String   @id @default(uuid())
+  startTime DateTime @default(now())
+  endTime   DateTime?
+  winner    String?  // "RED", "BLACK", "GREY"
+  players   MatchPlayer[]
+}
+
+// Join table to track who played in which match and their role
+model MatchPlayer {
+  id      String @id @default(uuid())
+  userId  String
+  matchId String
+  role    String // "MAFIA", "DOCTOR", etc.
+  result  String // "WON", "LOST"
+  
+  user    User   @relation(fields: [userId], references: [id])
+  match   Match  @relation(fields: [matchId], references: [id])
+}
