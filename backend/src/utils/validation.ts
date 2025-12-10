@@ -1,9 +1,3 @@
-// src/utils/validation.ts
-
-/**
- * Validation utilities for input sanitization and validation
- */
-
 export class ValidationError extends Error {
   constructor(message: string) {
     super(message);

@@ -23,9 +23,8 @@ class GameManager {
     return GameManager.instance;
   }
 
-  // FIXED: Better room ID generation with collision prevention
   private generateRoomId(): string {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // Removed confusing chars
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let id: string;
     let attempts = 0;
     
@@ -44,7 +43,6 @@ class GameManager {
   }
 
   createRoom(hostName: string, socketId: string, config: RoomConfig): Room {
-    // Validate username
     if (!hostName || hostName.trim().length === 0) {
       throw new Error('Username cannot be empty');
     }
@@ -146,7 +144,7 @@ class GameManager {
     return { success: true, room, player: newPlayer };
   }
 
-  // NEW: Reconnection system
+  // Reconnection system
   reconnectPlayer(
     token: string,
     newSocketId: string,
@@ -189,7 +187,7 @@ class GameManager {
     return { success: true, room, player };
   }
 
-  // NEW: Handle disconnection
+  // Handle disconnection
   handleDisconnect(socketId: string, io: Server): void {
     this.rooms.forEach(room => {
       const player = room.getPlayerBySocket(socketId);
@@ -227,7 +225,7 @@ class GameManager {
     });
   }
 
-  // NEW: Automatic cleanup of inactive rooms
+  // Automatic cleanup of inactive rooms
   private startCleanupInterval() {
     this.cleanupInterval = setInterval(() => {
       const now = Date.now();
@@ -269,7 +267,7 @@ class GameManager {
     }, 60 * 1000); // Run every minute
   }
 
-  // NEW: Get all active rooms (for admin/debugging)
+  // Get all active rooms (for admin/debugging)
   public getActiveRooms(): Array<{ id: string; players: number; phase: string }> {
     return Array.from(this.rooms.values()).map(room => ({
       id: room.id,

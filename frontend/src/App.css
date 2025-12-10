@@ -1,4 +1,4 @@
-/* src/App.css */
+/* src/App.css - Enhanced Version */
 
 /* Global Styles */
 * {
@@ -37,30 +37,49 @@ body {
   width: 100%;
   height: 100%;
   background-image: 
-    radial-gradient(circle at 20% 50%, rgba(211, 47, 47, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(24, 144, 255, 0.05) 0%, transparent 50%);
-  animation: backgroundPulse 10s ease-in-out infinite;
+    radial-gradient(circle at 20% 50%, rgba(211, 47, 47, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(24, 144, 255, 0.08) 0%, transparent 50%);
+  animation: backgroundPulse 8s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes backgroundPulse {
   0%, 100% {
     opacity: 0.5;
+    transform: scale(1);
   }
   50% {
     opacity: 1;
+    transform: scale(1.1);
   }
 }
 
-/* Menu Card Base */
+/* Menu Card Base - Enhanced */
 .menu-card {
   background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px);
-  border: 2px solid #333;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  animation: fadeInUp 0.5s ease-out;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.7s ease;
+}
+
+.menu-card:hover::before {
+  left: 100%;
 }
 
 @keyframes fadeInUp {
@@ -74,12 +93,27 @@ body {
   }
 }
 
+/* Glass Card Effect */
+.glass-card {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(211, 47, 47, 0.3);
+  box-shadow: 0 8px 32px rgba(211, 47, 47, 0.2);
+}
+
 /* Override Ant Design dark theme for inputs */
 .ant-input,
 .ant-input-affix-wrapper {
   background: #1a1a1a !important;
   border-color: #333 !important;
   color: white !important;
+  transition: all 0.3s ease !important;
 }
 
 .ant-input:focus,
@@ -87,53 +121,90 @@ body {
 .ant-input-focused,
 .ant-input-affix-wrapper-focused {
   border-color: #d32f2f !important;
-  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.1) !important;
+  box-shadow: 0 0 0 2px rgba(211, 47, 47, 0.2) !important;
 }
 
 .ant-input::placeholder {
   color: #666 !important;
 }
 
-/* Buttons */
+/* Enhanced Buttons */
 .ant-btn-primary {
-  background: #d32f2f !important;
-  border-color: #d32f2f !important;
-  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%) !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.ant-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.ant-btn-primary:hover::before {
+  left: 100%;
 }
 
 .ant-btn-primary:hover:not(:disabled) {
-  background: #b71c1c !important;
-  border-color: #b71c1c !important;
+  background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%) !important;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+  box-shadow: 0 8px 24px rgba(211, 47, 47, 0.5) !important;
+}
+
+.ant-btn-primary:active {
+  transform: translateY(0);
 }
 
 .ant-btn-primary:disabled {
-  background: #555 !important;
-  border-color: #555 !important;
+  background: linear-gradient(135deg, #555 0%, #333 100%) !important;
+  cursor: not-allowed;
   opacity: 0.5;
 }
 
 /* Cards */
 .ant-card {
   background: rgba(0, 0, 0, 0.85) !important;
-  border: 1px solid #333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.ant-card:hover {
+  border-color: rgba(211, 47, 47, 0.3) !important;
 }
 
 .ant-card-head {
-  border-bottom: 1px solid #333 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* Dividers */
 .ant-divider {
-  border-color: #333 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Alerts */
+/* Alerts - Enhanced */
 .ant-alert-error {
-  background: rgba(255, 77, 79, 0.1) !important;
-  border: 1px solid rgba(255, 77, 79, 0.3) !important;
+  background: rgba(255, 77, 79, 0.15) !important;
+  border: 1px solid rgba(255, 77, 79, 0.4) !important;
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Typography */
@@ -141,25 +212,25 @@ body {
   color: white !important;
 }
 
-/* Scrollbar Styling */
+/* Enhanced Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: rgba(26, 26, 26, 0.5);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: rgba(211, 47, 47, 0.5);
   border-radius: 4px;
   transition: background 0.3s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: rgba(211, 47, 47, 0.8);
 }
 
 /* Loading Spinner */
@@ -169,19 +240,33 @@ body {
 
 /* Tooltips */
 .ant-tooltip-inner {
-  background: #1a1a1a !important;
-  border: 1px solid #333 !important;
+  background: rgba(26, 26, 26, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
 }
 
 .ant-tooltip-arrow-content {
-  background: #1a1a1a !important;
+  background: rgba(26, 26, 26, 0.95) !important;
+}
+
+/* Tags - Enhanced */
+.ant-tag {
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.ant-tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .menu-card {
     width: 90vw !important;
-    padding: 20px;
+    padding: 24px;
   }
 
   .app-container {
@@ -191,7 +276,7 @@ body {
 
 /* Selection Highlight */
 ::selection {
-  background: rgba(211, 47, 47, 0.3);
+  background: rgba(211, 47, 47, 0.4);
   color: white;
 }
 
@@ -207,8 +292,13 @@ body {
 }
 
 /* Lobby Player Item Hover */
+.lobby-item {
+  transition: all 0.3s ease;
+}
+
 .lobby-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
   cursor: default;
 }
 
@@ -229,33 +319,19 @@ body {
   animation: copySuccess 0.3s ease;
 }
 
-/* Game View Transitions */
-.game-view-enter {
-  opacity: 0;
-  transform: scale(0.9);
-}
-
-.game-view-enter-active {
-  opacity: 1;
-  transform: scale(1);
-  transition: all 0.5s ease-out;
-}
-
 /* Pulse Animation for Instructions */
 @keyframes pulse {
   0%, 100% {
     opacity: 0.6;
+    transform: scale(1);
   }
   50% {
     opacity: 1;
+    transform: scale(1.05);
   }
 }
 
-/* Card Glow Effect */
-.menu-card {
-  position: relative;
-}
-
+/* Card Glow Effect on Hover */
 .menu-card::after {
   content: '';
   position: absolute;
@@ -264,15 +340,15 @@ body {
   right: -2px;
   bottom: -2px;
   background: linear-gradient(45deg, #d32f2f, #1890ff, #d32f2f);
-  border-radius: 12px;
+  border-radius: 16px;
   z-index: -1;
   opacity: 0;
-  filter: blur(10px);
-  transition: opacity 0.3s ease;
+  filter: blur(15px);
+  transition: opacity 0.5s ease;
 }
 
 .menu-card:hover::after {
-  opacity: 0.3;
+  opacity: 0.4;
 }
 
 /* Disable text selection on UI elements */
@@ -290,11 +366,12 @@ button,
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
+  backdrop-filter: blur(10px);
 }
 
 /* Success Animation */
@@ -303,7 +380,7 @@ button,
     box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(82, 196, 26, 0);
+    box-shadow: 0 0 0 15px rgba(82, 196, 26, 0);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(82, 196, 26, 0);
@@ -324,5 +401,85 @@ button,
 }
 
 .ant-alert-error {
-  animation: errorShake 0.5s ease-in-out;
+  animation: errorShake 0.5s ease-in-out, slideInDown 0.3s ease-out;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Notification Slide In */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification-enter {
+  animation: slideInRight 0.4s ease-out;
+}
+
+/* Progress Bar Styles */
+.ant-progress-bg {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Button Group Spacing */
+.ant-space-item {
+  transition: all 0.3s ease;
+}
+
+/* Enhanced Modal/Card Shadows */
+.ant-modal-content,
+.ant-card {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #d32f2f 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease-out;
 }

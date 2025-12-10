@@ -1,7 +1,8 @@
+// src/components/game/ChatBox.tsx - Enhanced Version
 import { useState, useEffect, useRef } from "react";
 import { useGame } from "../../context/GameContext";
 import socketService from "../../services/socket";
-import { Input, Button } from "antd";
+import { Input, Button, Badge } from "antd";
 import { SendOutlined } from "@ant-design/icons";
 
 export const ChatBox = () => {
@@ -9,7 +10,7 @@ export const ChatBox = () => {
   const [text, setText] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom
+  // Auto-scroll to bottom with smooth animation
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -22,89 +23,232 @@ export const ChatBox = () => {
     }
   };
 
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
   const myPlayer = players.find((p) => p.id === gameState.myId);
   const isNight = gameState.phase === "NIGHT";
-  
+
   const canChat = !isNight || (isNight && myPlayer?.team === "BLACK");
 
   return (
     <div
       style={{
-        width: "25%",
+        width: "320px",
         height: "100vh",
-        background: "#222",
+        background: "linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)",
         display: "flex",
         flexDirection: "column",
-        borderRight: "1px solid #444",
+        borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+        boxShadow: "4px 0 20px rgba(0, 0, 0, 0.5)",
       }}
     >
+      {/* Chat Header - Enhanced */}
       <div
         style={{
-          padding: "15px",
-          borderBottom: "1px solid #444",
-          color: "white",
+          padding: "20px",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+          background: "rgba(0, 0, 0, 0.5)",
+          backdropFilter: "blur(10px)",
         }}
       >
-        <h3>Chat Room</h3>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: "8px",
+          }}
+        >
+          <h3
+            style={{
+              margin: 0,
+              color: "white",
+              fontSize: "1.2rem",
+              fontWeight: "bold",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+            }}
+          >
+            <span style={{ fontSize: "1.4rem" }}>💬</span>
+            Chat Room
+          </h3>
+          <Badge
+            count={messages.length}
+            style={{
+              backgroundColor: "#1890ff",
+              boxShadow: "0 0 10px rgba(24, 144, 255, 0.5)",
+            }}
+          />
+        </div>
         {isNight && (
-          <span style={{ color: "red", fontSize: "12px" }}>
+          <div
+            style={{
+              padding: "6px 12px",
+              background: "rgba(211, 47, 47, 0.2)",
+              border: "1px solid rgba(211, 47, 47, 0.5)",
+              borderRadius: "6px",
+              fontSize: "0.8rem",
+              color: "#ff4d4f",
+              fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+            }}
+          >
+            <span>🌙</span>
             Night Phase (Mafia Only)
-          </span>
+          </div>
         )}
       </div>
 
-      <div style={{ flex: 1, overflowY: "auto", padding: "10px" }}>
-        {messages.map((msg: any) => (
+      {/* Messages Container - Enhanced */}
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          padding: "15px",
+          background: "rgba(0, 0, 0, 0.3)",
+        }}
+      >
+        {messages.length === 0 ? (
           <div
-            key={msg.id}
             style={{
-              marginBottom: "8px",
-              textAlign:
-                msg.senderName === myPlayer?.username ? "right" : "left",
+              textAlign: "center",
+              color: "#666",
+              fontSize: "0.9rem",
+              marginTop: "40px",
+              fontStyle: "italic",
             }}
           >
-            <div
-              style={{
-                display: "inline-block",
-                background:
-                  msg.scope === "MAFIA"
-                    ? "#d32f2f"
-                    : msg.senderName === myPlayer?.username
-                    ? "#1890ff"
-                    : "#444",
-                color: "white",
-                padding: "8px 12px",
-                borderRadius: "12px",
-                maxWidth: "80%",
-              }}
-            >
-              <div
-                style={{ fontSize: "10px", opacity: 0.8, marginBottom: "2px" }}
-              >
-                {msg.senderName}
-              </div>
-              {msg.text}
-            </div>
+            No messages yet... Be the first to say something!
           </div>
-        ))}
+        ) : (
+          messages.map((msg: any, index: number) => {
+            const isMyMessage = msg.senderName === myPlayer?.username;
+            const isMafiaChat = msg.scope === "MAFIA";
+
+            return (
+              <div
+                key={msg.id}
+                style={{
+                  marginBottom: "12px",
+                  textAlign: isMyMessage ? "right" : "left",
+                  animation: `slideInRight 0.3s ease-out ${index * 0.02}s both`,
+                }}
+              >
+                <div
+                  style={{
+                    display: "inline-block",
+                    background: isMafiaChat
+                      ? "linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%)"
+                      : isMyMessage
+                      ? "linear-gradient(135deg, #1890ff 0%, #096dd9 100%)"
+                      : "rgba(68, 68, 68, 0.8)",
+                    color: "white",
+                    padding: "10px 14px",
+                    borderRadius: isMyMessage
+                      ? "12px 12px 0 12px"
+                      : "12px 12px 12px 0",
+                    maxWidth: "80%",
+                    wordWrap: "break-word",
+                    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.3)",
+                    backdropFilter: "blur(10px)",
+                    border: isMafiaChat
+                      ? "1px solid rgba(255, 255, 255, 0.2)"
+                      : "none",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: "10px",
+                      opacity: 0.8,
+                      marginBottom: "4px",
+                      fontWeight: 600,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      justifyContent: isMyMessage ? "flex-end" : "flex-start",
+                    }}
+                  >
+                    {isMafiaChat && <span>🔫</span>}
+                    {msg.senderName}
+                  </div>
+                  <div style={{ fontSize: "14px", lineHeight: "1.4" }}>
+                    {msg.text}
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
         <div ref={bottomRef} />
       </div>
 
-      <div style={{ padding: "10px", background: "#1a1a1a" }}>
-        <div style={{ display: "flex", gap: "5px" }}>
+      {/* Input Area - Enhanced */}
+      <div
+        style={{
+          padding: "15px",
+          background: "rgba(0, 0, 0, 0.6)",
+          backdropFilter: "blur(10px)",
+          borderTop: "1px solid rgba(255, 255, 255, 0.1)",
+        }}
+      >
+        {!canChat && (
+          <div
+            style={{
+              marginBottom: "10px",
+              padding: "10px",
+              background: "rgba(255, 77, 79, 0.15)",
+              border: "1px solid rgba(255, 77, 79, 0.4)",
+              borderRadius: "8px",
+              fontSize: "0.85rem",
+              color: "#ff4d4f",
+              textAlign: "center",
+              fontWeight: 600,
+            }}
+          >
+            🔇 Chat is silenced during the night
+          </div>
+        )}
+        <div style={{ display: "flex", gap: "8px" }}>
           <Input
             value={text}
             onChange={(e) => setText(e.target.value)}
-            onPressEnter={sendMessage}
-            placeholder={canChat ? "Type a message..." : "Silence..."}
+            onKeyPress={handleKeyPress}
+            placeholder={
+              canChat ? "Type a message..." : "Waiting for daylight..."
+            }
             disabled={!canChat}
-            style={{ background: "#333", color: "white", border: "none" }}
+            size="large"
+            style={{
+              background: canChat ? "rgba(26, 26, 26, 0.8)" : "rgba(26, 26, 26, 0.4)",
+              color: "white",
+              border: "1px solid rgba(255, 255, 255, 0.1)",
+              borderRadius: "8px",
+              fontSize: "0.95rem",
+            }}
           />
           <Button
             type="primary"
             icon={<SendOutlined />}
             onClick={sendMessage}
-            disabled={!canChat}
+            disabled={!canChat || !text.trim()}
+            size="large"
+            style={{
+              borderRadius: "8px",
+              height: "40px",
+              width: "50px",
+              background: canChat
+                ? "linear-gradient(135deg, #1890ff 0%, #096dd9 100%)"
+                : undefined,
+              border: "none",
+            }}
           />
         </div>
       </div>

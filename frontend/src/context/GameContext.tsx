@@ -78,7 +78,7 @@ const gameReducer = (state: State, action: Action): State => {
       return { ...state, isReconnecting: true };
     
     case "SYNC_ROOM":
-      // Save reconnect token and roomId if provided
+      //  Save reconnect token and roomId if provided
       if (action.payload.me?.reconnectToken) {
         socketService.saveReconnectToken(action.payload.me.reconnectToken);
       }

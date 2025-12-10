@@ -1,4 +1,4 @@
-// src/App.tsx
+// src/App.tsx - Enhanced Version
 import { useState, useEffect } from "react";
 import { GameProvider, useGame } from "./context/GameContext";
 import { GameView } from "./components/game/GameView";
@@ -25,7 +25,7 @@ import "./App.css";
 
 const { Title, Text } = Typography;
 
-// --- 1. Main Menu (Login) ---
+// --- 1. Main Menu (Login) - Enhanced ---
 const MainMenu = () => {
   const { joinRoom, createRoom, error } = useGame();
   const [username, setUsername] = useState("");
@@ -42,7 +42,6 @@ const MainMenu = () => {
       console.log("Found saved session, attempting reconnect...");
       setIsLoading(true);
 
-      // Give reconnection attempt some time
       setTimeout(() => {
         setIsLoading(false);
       }, 5000);
@@ -85,28 +84,33 @@ const MainMenu = () => {
   if (isLoading) {
     return (
       <Card
-        className="menu-card"
+        className="menu-card scale-in"
         style={{
           width: 400,
           textAlign: "center",
-          background: "rgba(0, 0, 0, 0.8)",
-          border: "1px solid #333",
         }}
       >
         <Space direction="vertical" size="large" style={{ width: "100%" }}>
           <Spin
             indicator={
               <LoadingOutlined
-                style={{ fontSize: 48, color: "#d32f2f" }}
+                style={{ fontSize: 64, color: "#d32f2f" }}
                 spin
               />
             }
           />
-          <Text style={{ color: "#999" }}>
-            {socketService.getReconnectToken()
-              ? "Reconnecting to game..."
-              : "Connecting..."}
-          </Text>
+          <div>
+            <Title level={3} style={{ color: "white", margin: 0 }}>
+              {socketService.getReconnectToken()
+                ? "Reconnecting..."
+                : "Connecting..."}
+            </Title>
+            <Text style={{ color: "#999", fontSize: "0.9rem" }}>
+              {socketService.getReconnectToken()
+                ? "Restoring your session"
+                : "Establishing connection"}
+            </Text>
+          </div>
         </Space>
       </Card>
     );
@@ -116,25 +120,39 @@ const MainMenu = () => {
     <Card
       className="menu-card"
       style={{
-        width: 450,
-        background: "rgba(0, 0, 0, 0.85)",
-        border: "2px solid #d32f2f",
-        borderRadius: "12px",
+        width: 480,
       }}
     >
       <Space direction="vertical" size="large" style={{ width: "100%" }}>
+        {/* Header with enhanced styling */}
         <div style={{ textAlign: "center" }}>
+          <div
+            style={{
+              fontSize: "5rem",
+              marginBottom: "10px",
+              animation: "pulse 3s ease-in-out infinite",
+            }}
+          >
+            🎭
+          </div>
           <Title
             level={1}
-            style={{ color: "#d32f2f", margin: 0, fontSize: "3rem" }}
+            className="gradient-text"
+            style={{ 
+              margin: 0, 
+              fontSize: "3.5rem",
+              fontWeight: 800,
+              letterSpacing: "2px"
+            }}
           >
-            🎭 MAFIA
+            MAFIA
           </Title>
-          <Text style={{ color: "#999" }}>
+          <Text style={{ color: "#999", fontSize: "1rem", fontStyle: "italic" }}>
             A game of deception and deduction
           </Text>
         </div>
 
+        {/* Error Alert with animation */}
         {error && (
           <Alert
             message="Error"
@@ -142,17 +160,28 @@ const MainMenu = () => {
             type="error"
             closable
             showIcon
+            style={{
+              borderRadius: "10px",
+              animation: "errorShake 0.5s ease-in-out",
+            }}
           />
         )}
 
+        {/* Username Input */}
         <div>
           <Text
-            style={{ color: "#ccc", marginBottom: "8px", display: "block" }}
+            style={{
+              color: "#ccc",
+              marginBottom: "10px",
+              display: "block",
+              fontSize: "0.95rem",
+              fontWeight: 500,
+            }}
           >
             Your Nickname
           </Text>
           <Input
-            prefix={<UserOutlined style={{ color: "#999" }} />}
+            prefix={<UserOutlined style={{ color: "#999", fontSize: "16px" }} />}
             placeholder="Enter your name"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -160,40 +189,50 @@ const MainMenu = () => {
             size="large"
             maxLength={20}
             style={{
-              background: "#1a1a1a",
-              border: "1px solid #333",
-              color: "white",
+              borderRadius: "10px",
+              padding: "12px 15px",
+              fontSize: "1rem",
             }}
           />
         </div>
 
+        {/* Room Code Input (JOIN mode only) */}
         {mode === "JOIN" && (
-          <div>
+          <div style={{ animation: "fadeInUp 0.3s ease-out" }}>
             <Text
-              style={{ color: "#ccc", marginBottom: "8px", display: "block" }}
+              style={{
+                color: "#ccc",
+                marginBottom: "10px",
+                display: "block",
+                fontSize: "0.95rem",
+                fontWeight: 500,
+              }}
             >
               Room Code
             </Text>
             <Input
-              prefix={<KeyOutlined style={{ color: "#999" }} />}
-              placeholder="Enter 6-character code (e.g., ABC123)"
+              prefix={<KeyOutlined style={{ color: "#999", fontSize: "16px" }} />}
+              placeholder="ABC123"
               value={roomId}
               onChange={(e) => setRoomId(e.target.value.toUpperCase())}
               onKeyPress={handleKeyPress}
               size="large"
               maxLength={6}
               style={{
-                background: "#1a1a1a",
-                border: "1px solid #333",
-                color: "white",
                 textTransform: "uppercase",
-                letterSpacing: "2px",
+                letterSpacing: "4px",
                 fontFamily: "monospace",
+                fontSize: "1.3rem",
+                fontWeight: "bold",
+                textAlign: "center",
+                borderRadius: "10px",
+                padding: "12px 15px",
               }}
             />
           </div>
         )}
 
+        {/* Action Button with enhanced styling */}
         <Button
           type="primary"
           size="large"
@@ -202,20 +241,21 @@ const MainMenu = () => {
           onClick={handleAction}
           disabled={!username.trim() || (mode === "JOIN" && !roomId.trim())}
           style={{
-            height: "50px",
-            fontSize: "1.1rem",
-            fontWeight: "bold",
-            background: "#d32f2f",
-            borderColor: "#d32f2f",
+            height: "56px",
+            fontSize: "1.15rem",
+            fontWeight: 700,
+            borderRadius: "10px",
+            letterSpacing: "0.5px",
           }}
         >
           {mode === "CREATE" ? "🎲 Create New Game" : "🚪 Join Game"}
         </Button>
 
-        <Divider style={{ borderColor: "#333", margin: "8px 0" }} />
+        <Divider style={{ margin: "10px 0" }} />
 
+        {/* Mode Toggle */}
         <div style={{ textAlign: "center" }}>
-          <Text style={{ color: "#888" }}>
+          <Text style={{ color: "#888", fontSize: "0.95rem" }}>
             {mode === "CREATE" ? "Have a room code? " : "Want to host? "}
           </Text>
           <Button
@@ -224,13 +264,18 @@ const MainMenu = () => {
               setMode(mode === "CREATE" ? "JOIN" : "CREATE");
               setRoomId("");
             }}
-            style={{ color: "#d32f2f", padding: 0 }}
+            style={{
+              color: "#d32f2f",
+              padding: 0,
+              fontWeight: 600,
+              fontSize: "0.95rem",
+            }}
           >
             {mode === "CREATE" ? "Join Existing Game" : "Create New Game"}
           </Button>
         </div>
 
-        {/* Clear saved session button (debug) */}
+        {/* Clear Session Button (Debug) */}
         {socketService.getReconnectToken() && (
           <Button
             size="small"
@@ -239,7 +284,11 @@ const MainMenu = () => {
               socketService.clearSession();
               window.location.reload();
             }}
-            style={{ color: "#666", fontSize: "0.75rem" }}
+            style={{
+              color: "#666",
+              fontSize: "0.75rem",
+              opacity: 0.7,
+            }}
           >
             Clear saved session
           </Button>
@@ -249,7 +298,7 @@ const MainMenu = () => {
   );
 };
 
-// --- 2. Waiting Room (Lobby) ---
+// --- 2. Waiting Room (Lobby) - Enhanced ---
 const WaitingLobby = () => {
   const { gameState, players, startGame, leaveRoom, config } = useGame();
   const [copied, setCopied] = useState(false);
@@ -284,122 +333,170 @@ const WaitingLobby = () => {
     <Card
       className="menu-card"
       style={{
-        width: 500,
-        background: "rgba(0, 0, 0, 0.85)",
-        border: "2px solid #1890ff",
-        borderRadius: "12px",
+        width: 550,
       }}
     >
       <Space direction="vertical" size="large" style={{ width: "100%" }}>
-        {/* Room Header */}
+        {/* Room Header - Enhanced */}
         <div style={{ textAlign: "center" }}>
-          <Title level={2} style={{ color: "white", margin: 0 }}>
-            🏛️ Lobby
+          <div
+            style={{
+              fontSize: "3.5rem",
+              marginBottom: "10px",
+              animation: "pulse 3s ease-in-out infinite",
+            }}
+          >
+            🏛️
+          </div>
+          <Title level={2} style={{ color: "white", margin: "0 0 15px 0" }}>
+            Lobby
           </Title>
-          <div style={{ marginTop: "12px" }}>
+          <div
+            className="glass-card"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "15px",
+              padding: "12px 24px",
+            }}
+          >
             <Text style={{ color: "#999", fontSize: "0.9rem" }}>
               Room Code:
             </Text>
-            <div
+            <Text
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "10px",
-                marginTop: "8px",
+                color: "#1890ff",
+                fontFamily: "monospace",
+                fontSize: "2.2rem",
+                fontWeight: "bold",
+                letterSpacing: "5px",
               }}
             >
-              <Text
-                style={{
-                  color: "#1890ff",
-                  fontFamily: "monospace",
-                  fontSize: "2rem",
-                  fontWeight: "bold",
-                  letterSpacing: "4px",
-                }}
-              >
-                {gameState.roomId}
-              </Text>
-              <Button
-                icon={<CopyOutlined />}
-                onClick={copyCode}
-                type={copied ? "primary" : "default"}
-                style={{
-                  background: copied ? "#52c41a" : undefined,
-                  borderColor: copied ? "#52c41a" : undefined,
-                }}
-              >
-                {copied ? "Copied!" : "Copy"}
-              </Button>
-            </div>
+              {gameState.roomId}
+            </Text>
+            <Button
+              icon={<CopyOutlined />}
+              onClick={copyCode}
+              type={copied ? "primary" : "default"}
+              style={{
+                background: copied ? "#52c41a" : undefined,
+                borderColor: copied ? "#52c41a" : undefined,
+                borderRadius: "8px",
+                height: "40px",
+                transition: "all 0.3s ease",
+              }}
+            >
+              {copied ? "✓ Copied!" : "Copy"}
+            </Button>
           </div>
         </div>
 
-        <Divider style={{ borderColor: "#333", margin: 0 }} />
+        <Divider style={{ margin: 0 }} />
 
         {/* Player Count */}
-        <div>
-          <Text style={{ color: "#ccc", fontSize: "1rem" }}>
+        <div
+          className="glass-card"
+          style={{
+            padding: "12px 20px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "#ccc", fontSize: "1.05rem", fontWeight: 500 }}>
             👥 Players: {connectedPlayers.length} / {config?.maxPlayers || 10}
-            {disconnectedPlayers.length > 0 && (
-              <span style={{ color: "#ff4d4f", marginLeft: "10px" }}>
-                ({disconnectedPlayers.length} disconnected)
-              </span>
-            )}
           </Text>
+          {disconnectedPlayers.length > 0 && (
+            <Text style={{ color: "#ff4d4f", fontSize: "0.9rem" }}>
+              ({disconnectedPlayers.length} disconnected)
+            </Text>
+          )}
         </div>
 
-        {/* Player List */}
+        {/* Player List - Enhanced */}
         <div
           style={{
-            maxHeight: "300px",
+            maxHeight: "320px",
             overflowY: "auto",
-            background: "#1a1a1a",
-            borderRadius: "8px",
+            background: "rgba(0, 0, 0, 0.3)",
+            borderRadius: "12px",
             padding: "12px",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
           }}
         >
           <Space direction="vertical" style={{ width: "100%" }} size="small">
-            {players.map((p) => (
+            {players.map((p, index) => (
               <div
                 key={p.id}
+                className="lobby-item"
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  padding: "8px 12px",
+                  padding: "12px 16px",
                   background:
                     p.id === gameState.myId
-                      ? "rgba(24, 144, 255, 0.1)"
-                      : "transparent",
-                  borderRadius: "6px",
+                      ? "rgba(24, 144, 255, 0.15)"
+                      : "rgba(255, 255, 255, 0.03)",
+                  borderRadius: "8px",
                   border:
                     p.id === gameState.myId
-                      ? "1px solid #1890ff"
-                      : "1px solid transparent",
+                      ? "2px solid rgba(24, 144, 255, 0.5)"
+                      : "1px solid rgba(255, 255, 255, 0.05)",
                   opacity: p.isConnected ? 1 : 0.5,
+                  animation: `fadeInUp 0.3s ease-out ${index * 0.05}s both`,
                 }}
               >
                 <Space>
-                  <Text style={{ color: "white", fontSize: "1rem" }}>
-                    {p.username}
-                  </Text>
-                  {p.id === gameState.myId && (
-                    <Text style={{ color: "#1890ff", fontSize: "0.8rem" }}>
-                      (You)
+                  {/* Avatar Circle */}
+                  <div
+                    style={{
+                      width: "40px",
+                      height: "40px",
+                      borderRadius: "50%",
+                      background: p.isConnected
+                        ? "linear-gradient(135deg, #52c41a 0%, #389e0d 100%)"
+                        : "linear-gradient(135deg, #666 0%, #444 100%)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "white",
+                      fontWeight: "bold",
+                      fontSize: "1.1rem",
+                      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.3)",
+                    }}
+                  >
+                    {p.username[0].toUpperCase()}
+                  </div>
+                  <div>
+                    <Text style={{ color: "white", fontSize: "1rem", fontWeight: 500 }}>
+                      {p.username}
                     </Text>
-                  )}
-                  {!p.isConnected && (
-                    <Text style={{ color: "#ff4d4f", fontSize: "0.8rem" }}>
-                      [Disconnected]
-                    </Text>
-                  )}
+                    <Space size={4} style={{ marginLeft: "8px" }}>
+                      {p.id === gameState.myId && (
+                        <Text style={{ color: "#1890ff", fontSize: "0.85rem" }}>
+                          (You)
+                        </Text>
+                      )}
+                      {!p.isConnected && (
+                        <Text style={{ color: "#ff4d4f", fontSize: "0.85rem" }}>
+                          [Disconnected]
+                        </Text>
+                      )}
+                    </Space>
+                  </div>
                 </Space>
                 <Space>
                   {p.isHost && (
-                    <Text style={{ color: "#ffd700", fontSize: "1.2rem" }}>
-                      ★
-                    </Text>
+                    <div
+                      style={{
+                        fontSize: "1.5rem",
+                        animation: "pulse 2s ease-in-out infinite",
+                      }}
+                      title="Host"
+                    >
+                      ⭐
+                    </div>
                   )}
                 </Space>
               </div>
@@ -407,17 +504,15 @@ const WaitingLobby = () => {
           </Space>
         </div>
 
-        {/* Game Settings (if host) */}
+        {/* Game Settings */}
         {isHost && config && (
           <div
+            className="glass-card"
             style={{
-              background: "#1a1a1a",
-              padding: "12px",
-              borderRadius: "8px",
-              border: "1px solid #333",
+              padding: "12px 16px",
             }}
           >
-            <Text style={{ color: "#999", fontSize: "0.85rem" }}>
+            <Text style={{ color: "#999", fontSize: "0.9rem" }}>
               ⚙️ Settings: Max {config.maxPlayers} players
               {config.includeManiac && ", Maniac enabled"}
             </Text>
@@ -434,10 +529,13 @@ const WaitingLobby = () => {
             onClick={startGame}
             disabled={!canStart}
             style={{
-              height: "50px",
-              fontSize: "1.1rem",
-              fontWeight: "bold",
-              background: canStart ? "#52c41a" : undefined,
+              height: "56px",
+              fontSize: "1.15rem",
+              fontWeight: 700,
+              borderRadius: "10px",
+              background: canStart
+                ? "linear-gradient(135deg, #52c41a 0%, #389e0d 100%)"
+                : undefined,
               borderColor: canStart ? "#52c41a" : undefined,
             }}
           >
@@ -447,21 +545,36 @@ const WaitingLobby = () => {
           </Button>
         ) : (
           <div
+            className="glass-card"
             style={{
               textAlign: "center",
-              padding: "15px",
-              background: "#1a1a1a",
-              borderRadius: "8px",
+              padding: "20px",
             }}
           >
-            <Text style={{ color: "#999", fontStyle: "italic" }}>
+            <Text
+              style={{
+                color: "#999",
+                fontStyle: "italic",
+                fontSize: "1rem",
+              }}
+            >
               ⏳ Waiting for host to start the game...
             </Text>
           </div>
         )}
 
-        {/* Leave Button */}
-        <Button danger block onClick={handleLeave}>
+        {/* Leave Button - Enhanced */}
+        <Button
+          danger
+          block
+          onClick={handleLeave}
+          style={{
+            height: "48px",
+            fontSize: "1rem",
+            fontWeight: 600,
+            borderRadius: "10px",
+          }}
+        >
           Leave Room
         </Button>
       </Space>
@@ -469,7 +582,7 @@ const WaitingLobby = () => {
   );
 };
 
-// --- 3. Connection Status Overlay ---
+// --- 3. Connection Status Overlay - Enhanced ---
 const ConnectionStatus = () => {
   const { isConnected, isReconnecting } = useGame();
 
@@ -483,7 +596,8 @@ const ConnectionStatus = () => {
         left: 0,
         width: "100vw",
         height: "100vh",
-        background: "rgba(0, 0, 0, 0.9)",
+        background: "rgba(0, 0, 0, 0.95)",
+        backdropFilter: "blur(10px)",
         zIndex: 9999,
         display: "flex",
         alignItems: "center",
@@ -491,30 +605,29 @@ const ConnectionStatus = () => {
       }}
     >
       <Card
+        className="glass-card scale-in"
         style={{
-          background: "#1a1a1a",
-          border: "2px solid #ff4d4f",
-          borderRadius: "12px",
           textAlign: "center",
+          padding: "40px",
         }}
       >
         <Space direction="vertical" size="large">
           <Spin
             indicator={
               <LoadingOutlined
-                style={{ fontSize: 48, color: "#ff4d4f" }}
+                style={{ fontSize: 64, color: "#ff4d4f" }}
                 spin
               />
             }
           />
           <div>
             <Title level={3} style={{ color: "white", margin: 0 }}>
-              {isReconnecting ? "Reconnecting..." : "Connecting to server..."}
+              {isReconnecting ? "Reconnecting..." : "Connecting..."}
             </Title>
-            <Text style={{ color: "#999" }}>
+            <Text style={{ color: "#999", fontSize: "1rem" }}>
               {isReconnecting
                 ? "Attempting to restore your session"
-                : "Establishing connection"}
+                : "Establishing connection to server"}
             </Text>
           </div>
         </Space>
@@ -527,22 +640,18 @@ const ConnectionStatus = () => {
 const GameRouter = () => {
   const { gameState, isConnected } = useGame();
 
-  // Show connection overlay if not connected
   if (!isConnected) {
     return <ConnectionStatus />;
   }
 
-  // Phase A: Main Menu (No Room yet)
   if (gameState.phase === "LOBBY" && !gameState.roomId) {
     return <MainMenu />;
   }
 
-  // Phase B: Inside Room, Waiting for Start
   if (gameState.phase === "LOBBY" && gameState.roomId) {
     return <WaitingLobby />;
   }
 
-  // Phase C: Game Active (Night, Day, Voting, etc)
   return <GameView />;
 };
 
